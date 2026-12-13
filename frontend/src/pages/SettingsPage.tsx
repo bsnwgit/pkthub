@@ -34,7 +34,7 @@ function TextInput({ value, onChange, placeholder = '', secret = false, mono = f
       onChange={e => onChange?.(e.target.value)}
       placeholder={placeholder}
       readOnly={readOnly}
-      className={`w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 ${mono ? 'font-mono' : ''} ${readOnly ? 'cursor-default text-gray-400 bg-gray-900' : ''}`}
+      className={`w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 ${mono ? 'font-mono' : ''} ${readOnly ? 'cursor-default text-gray-400 bg-gray-900' : ''}`}
     />
   )
 }
@@ -47,7 +47,7 @@ function NumberInput({ value, onChange, min, max }: {
       type="number" min={min} max={max}
       value={value}
       onChange={e => onChange(parseInt(e.target.value) || 0)}
-      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
     />
   )
 }
@@ -71,7 +71,7 @@ function SelectInput({ value, onChange, options }: {
     <select
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
     >
       {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
@@ -254,7 +254,7 @@ function CertTextarea({ value, onChange, rows = 4, placeholder = 'MIIDp…', sec
         onChange={e => onChange(stripPem(e.target.value))}
         rows={rows}
         placeholder={placeholder}
-        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono resize-y"
+        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-mono resize-y"
       />
       <p className="text-xs text-gray-600 mt-1">Paste content or drag a .pem / .crt / .cer file</p>
     </div>
@@ -284,7 +284,7 @@ function MetadataPasteBox({ onParsed }: {
         onChange={e => handleChange(e.target.value)}
         rows={5}
         placeholder={'<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" …>'}
-        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono resize-y"
+        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-mono resize-y"
       />
       {status === 'ok'    && <p className="text-xs text-emerald-400">✓ {msg}</p>}
       {status === 'error' && <p className="text-xs text-red-400">✗ {msg}</p>}
@@ -411,7 +411,7 @@ function SslPanel() {
         <div className="bg-gray-800 border border-gray-700 rounded-xl p-4 space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-400 flex-shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-green-400 shrink-0" />
               <span className="text-sm font-medium text-white">Certificate installed</span>
             </div>
             <span className={`text-xs font-medium ${expColor}`}>{expBadge}</span>
@@ -427,7 +427,7 @@ function SslPanel() {
         </div>
       ) : status !== null ? (
         <div className="flex items-center gap-2 text-sm text-gray-400">
-          <span className="w-2 h-2 rounded-full bg-gray-600 flex-shrink-0" />
+          <span className="w-2 h-2 rounded-full bg-gray-600 shrink-0" />
           No certificate installed · running HTTP
         </div>
       ) : null}
@@ -452,7 +452,7 @@ function SslPanel() {
             <label className="block text-xs text-gray-400 mb-1">Passphrase</label>
             <input type="password" value={passphrase} onChange={e => setPassphrase(e.target.value)}
               placeholder="PFX passphrase"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
           <div className="flex items-center gap-3">
             <button onClick={uploadPfx} disabled={!pfxFile || !passphrase || uploading}
@@ -542,25 +542,25 @@ function UserModal({ user, onClose, onSaved }: { user?: any | null; onClose: () 
           <div>
             <label className="text-xs text-gray-400 block mb-1">Username</label>
             <input value={form.username} onChange={e => set('username', e.target.value)} required disabled={editing}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500 disabled:opacity-50" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500 disabled:opacity-50" />
           </div>
           <div>
             <label className="text-xs text-gray-400 block mb-1">Email</label>
             <input type="email" value={form.email} onChange={e => set('email', e.target.value)}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           {!editing && (
             <div>
               <label className="text-xs text-gray-400 block mb-1">Password</label>
               <input type="password" value={form.password} onChange={e => set('password', e.target.value)}
                 placeholder="Required"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
             </div>
           )}
           <div>
             <label className="text-xs text-gray-400 block mb-1">Role</label>
             <select value={form.role} onChange={e => set('role', e.target.value)}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500">
               <option value="viewer">Viewer</option>
               <option value="analyst">Analyst</option>
               <option value="admin">Admin</option>
@@ -608,12 +608,12 @@ function ResetPwModal({ user, onClose }: { user: any; onClose: () => void }) {
           <div>
             <label className="text-xs text-gray-400 block mb-1">New Password</label>
             <input type="password" value={pw} onChange={e => setPw(e.target.value)} required autoFocus
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-gray-400 block mb-1">Confirm Password</label>
             <input type="password" value={confirm} onChange={e => setConfirm(e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           {err && <p className="text-red-400 text-xs">{err}</p>}
           <div className="flex justify-end gap-3 pt-2">
@@ -687,12 +687,12 @@ function UsersTab() {
       {/* Header — subtitle left, filter + Add User right */}
       <div className="flex items-center justify-between gap-4 min-w-0">
         <p className="text-sm text-gray-400 truncate min-w-0">Local accounts only — SSO users are managed in your identity provider</p>
-        <div className="flex items-center gap-2 flex-shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <input
             value={filter}
             onChange={e => setFilter(e.target.value)}
             placeholder="Filter users..."
-            className="px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 w-56"
+            className="px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500 w-56"
           />
           <button onClick={() => setModal('create')}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap">
@@ -731,7 +731,7 @@ function UsersTab() {
                   <tr key={u.id} className="hover:bg-gray-800/30 transition-colors">
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-full bg-blue-700/40 flex items-center justify-center text-sm font-bold text-blue-300 flex-shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-blue-700/40 flex items-center justify-center text-sm font-bold text-blue-300 shrink-0">
                           {u.username[0]?.toUpperCase()}
                         </div>
                         <div>
@@ -951,20 +951,20 @@ function AlertRulesSection() {
             <div>
               <label className="block text-xs text-gray-400 mb-1">Name</label>
               <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                 placeholder="App unreachable — critical" />
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Event type</label>
               <select value={form.event_type} onChange={e => setForm(f => ({ ...f, event_type: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500">
                 {EVENT_TYPES.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Severity</label>
               <select value={form.severity} onChange={e => setForm(f => ({ ...f, severity: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500">
                 {SEVERITY_OPTS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             </div>
@@ -978,7 +978,7 @@ function AlertRulesSection() {
             <div className="col-span-2">
               <label className="block text-xs text-gray-400 mb-1">Description (optional)</label>
               <input value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                 placeholder="Optional description of when this fires" />
             </div>
           </div>
@@ -1100,7 +1100,7 @@ function ApiKeyRow({ apiKey, draft, onDraftChange, onSave, onTest, saving, saved
   onToggleEnabled?: (checked: boolean) => void
 }) {
   const isFreeTier = apiKey.provider === 'ipapi_is' && apiKey.free_tier
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-mono'
   return (
     <div>
       <label className="block text-xs text-white mb-1">{apiKey.label}</label>
@@ -1467,19 +1467,19 @@ function NOCSection({ settings, set, save }: {
               <div>
                 <label className="block text-xs text-gray-400 mb-1">Name</label>
                 <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                  className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-blue-500"
                   placeholder="NOC Wall Display" />
               </div>
               <div>
                 <label className="block text-xs text-gray-400 mb-1">Description</label>
                 <input value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-                  className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-blue-500"
                   placeholder="Main NOC display" />
               </div>
               <div>
                 <label className="block text-xs text-gray-400 mb-1">Mode</label>
                 <select value={form.display_mode} onChange={e => setForm(f => ({ ...f, display_mode: e.target.value }))}
-                  className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500">
+                  className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-blue-500">
                   <option value="static">Static</option>
                   <option value="rotating">Rotating</option>
                 </select>
@@ -1489,7 +1489,7 @@ function NOCSection({ settings, set, save }: {
                   <label className="block text-xs text-gray-400 mb-1">Dwell (seconds)</label>
                   <input type="number" value={form.dwell_seconds}
                     onChange={e => setForm(f => ({ ...f, dwell_seconds: parseInt(e.target.value) || 30 }))}
-                    className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-blue-500"
                     min={5} max={3600} />
                 </div>
               )}
@@ -2424,13 +2424,13 @@ function SuiteIntegrationTab() {
             <div>
               <label className="block text-xs text-gray-400 mb-1">App Name</label>
               <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-blue-500"
                 placeholder="pktLog" />
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Description</label>
               <input value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-blue-500"
                 placeholder="Real-time log analysis" />
             </div>
           </div>
@@ -2440,7 +2440,7 @@ function SuiteIntegrationTab() {
               <div className="flex gap-2">
                 <input value={form.base_url}
                   onChange={e => { setForm(f => ({ ...f, base_url: e.target.value })); setVerifyStatus('idle') }}
-                  className="flex-1 px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500"
+                  className="flex-1 px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-blue-500"
                   placeholder="https://10.0.0.10:8766" />
                 <button onClick={() => verifyUrl(form.base_url)}
                   disabled={!form.base_url || verifyStatus === 'checking'}
@@ -2452,7 +2452,7 @@ function SuiteIntegrationTab() {
             <div>
               <label className="block text-xs text-gray-400 mb-1">Return URL <span className="text-gray-600">(optional)</span></label>
               <input value={form.return_url} onChange={e => setForm(f => ({ ...f, return_url: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500"
+                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-blue-500"
                 placeholder="https://pkthub.internal/apps" />
             </div>
           </div>
@@ -2460,7 +2460,7 @@ function SuiteIntegrationTab() {
             <div>
               <label className="block text-xs text-gray-400 mb-1">Suite Token <span className="text-red-400">*</span></label>
               <input value={form.suite_token} onChange={e => setForm(f => ({ ...f, suite_token: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500 font-mono"
+                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-blue-500 font-mono"
                 placeholder="Paste token from pktApp Settings → Integrations" />
             </div>
           )}
@@ -2807,7 +2807,7 @@ export default function SettingsPage() {
       {/* Security */}
       {tab === 'security' && (
         <div className="flex gap-4 items-start">
-          <div className="flex flex-col gap-1.5 w-48 flex-shrink-0">
+          <div className="flex flex-col gap-1.5 w-48 shrink-0">
             {SECURITY_TABS.filter(st => !st.adminOnly || isAdmin).map(st => (
               <button
                 key={st.id}
@@ -2941,7 +2941,7 @@ export default function SettingsPage() {
       {/* Data */}
       {tab === 'data' && (
         <div className="flex gap-4 items-start">
-          <div className="flex flex-col gap-1.5 w-48 flex-shrink-0">
+          <div className="flex flex-col gap-1.5 w-48 shrink-0">
             {DATA_TABS.map(dt => (
               <button
                 key={dt.id}
@@ -3066,7 +3066,7 @@ export default function SettingsPage() {
               </Field>
               <Field label="Payload template" hint="Jinja2 template; vars: alert_name, message, severity, fired_at">
                 <textarea value={str('notify_webhook_payload_template')} onChange={e => set('notify_webhook_payload_template', e.target.value)}
-                  rows={4} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  rows={4} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
               </Field>
               <SendTestButton channel="webhook" />
             </>
@@ -3198,7 +3198,7 @@ export default function SettingsPage() {
                 value={str('lucid_api_token')}
                 onChange={e => set('lucid_api_token', e.target.value)}
                 placeholder="eyJ…"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-mono"
               />
               <button
                 onClick={lucidSave.save}

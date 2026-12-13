@@ -61,7 +61,7 @@ export default function HubUpdateBanner() {
   const settings = appId ? `/app-settings/${appId}?tab=system` : '/settings?tab=system'
 
   return (
-    <div role="status" className="flex-shrink-0 flex items-center gap-3 border-b border-gray-800 bg-gray-900 px-4 py-1.5 text-xs text-yellow-400">
+    <div role="status" className="shrink-0 flex items-center gap-3 border-b border-gray-800 bg-gray-900 px-4 py-1.5 text-xs text-yellow-400">
       <span>Update available: {shown.display_name} {shown.latest_tag}</span>
       {user?.role === 'admin' && (
         <Link to={settings} className="ml-auto text-blue-400 hover:text-blue-300 underline">View</Link>

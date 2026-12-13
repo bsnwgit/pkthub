@@ -185,7 +185,7 @@ function Editor({ initial, onClose, onSaved }: {
         <div className="grid md:grid-cols-2 gap-0 min-h-0 flex-1 overflow-hidden">
           <div className="p-4 overflow-y-auto border-b md:border-b-0 md:border-r border-gray-800 space-y-3">
             <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search widgets…"
-                   className="w-full bg-gray-900 border border-gray-700 px-2 py-1.5 text-sm text-white outline-none" />
+                   className="w-full bg-gray-900 border border-gray-700 px-2 py-1.5 text-sm text-white outline-hidden" />
             {library.length === 0 && <p className="text-xs text-gray-500">No widgets match.</p>}
             {library.map(a => (
               <div key={a.id}>

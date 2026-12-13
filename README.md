@@ -173,6 +173,8 @@ the APPS band, `pkthub_app_nav_expanded` for which single app group is open
 
 Requirements: Python 3.10+, Node/npm (for the frontend build), `openssl` CLI.
 
+Browser: Safari 16.4+, Chrome 111+ or Firefox 128+ (required by Tailwind CSS 4).
+
 ```bash
 git clone https://github.com/bsnwgit/pkthub.git
 cd pkthub

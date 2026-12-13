@@ -125,7 +125,7 @@ export default function LoginPage() {
                 disabled={samlLoading}
                 className="w-full flex items-center justify-center gap-2.5 bg-blue-700 hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium rounded-lg py-2.5 transition-colors"
               >
-                <svg viewBox="0 0 28 28" className="w-5 h-5 flex-shrink-0" fill="currentColor">
+                <svg viewBox="0 0 28 28" className="w-5 h-5 shrink-0" fill="currentColor">
                   <circle cx="14" cy="14" r="14" fill="white"/>
                   <circle cx="14" cy="14" r="6" fill="#007DC1"/>
                 </svg>
@@ -153,7 +153,7 @@ export default function LoginPage() {
                   onChange={e => setUsername(e.target.value)}
                   required
                   autoFocus
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   placeholder="admin"
                 />
               </div>
@@ -164,7 +164,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   required
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   placeholder="••••••••"
                 />
               </div>
