@@ -19,7 +19,7 @@ function Pagination({ page, totalPages, onChange }: { page: number; totalPages: 
   const blockEnd   = Math.min(blockStart + 4, totalPages)
   const pages = Array.from({ length: blockEnd - blockStart + 1 }, (_, i) => blockStart + i)
   const btn = (p: number) => [
-    'text-xs min-w-[1.75rem] px-2 py-1 rounded-lg border transition-colors',
+    'text-xs min-w-7 px-2 py-1 rounded-lg border transition-colors',
     p === page
       ? 'bg-blue-600/30 border-blue-500 text-blue-200'
       : 'bg-gray-800 border-gray-700 text-gray-400 hover:text-white',
@@ -116,7 +116,7 @@ export default function AuditPage() {
               onChange={e => setFilter(p => ({ ...p, [f.key]: e.target.value }))}
               onKeyDown={e => e.key === 'Enter' && load()}
               placeholder={f.placeholder}
-              className="px-3 py-1.5 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+              className="px-3 py-1.5 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-hidden focus:border-blue-500"
             />
           </div>
         ))}
@@ -136,7 +136,7 @@ export default function AuditPage() {
               id="audit-per-page"
               value={pageSize}
               onChange={e => changePageSize(Number(e.target.value))}
-              className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
+              className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500"
             >
               {PAGE_SIZE_OPTIONS.map(size => (
                 <option key={size} value={size}>{size}</option>

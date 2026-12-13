@@ -146,10 +146,10 @@ export default function Layout() {
         to={item.to}
         end={item.exact}
         className={({ isActive }) => clsx(
-          'flex items-center gap-3 px-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-[0.1em] md:tracking-[0.13em] transition-colors',
+          'flex items-center gap-3 px-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-widest md:tracking-[0.13em] transition-colors',
           isActive
-            ? 'bg-gradient-to-r from-blue-500/[0.12] to-transparent text-blue-300 border-l-2 border-blue-500'
-            : 'text-gray-400 hover:text-white hover:bg-blue-500/[0.04] border-l-2 border-transparent'
+            ? 'bg-linear-to-r from-blue-500/12 to-transparent text-blue-300 border-l-2 border-blue-500'
+            : 'text-gray-400 hover:text-white hover:bg-blue-500/4 border-l-2 border-transparent'
         )}
       >
         <item.icon size={16} />
@@ -200,10 +200,10 @@ export default function Layout() {
               <button
                 onClick={toggleAppsSection}
                 className={clsx(
-                  'flex items-center gap-3 w-full px-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-[0.1em] md:tracking-[0.13em] transition-colors',
+                  'flex items-center gap-3 w-full px-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-widest md:tracking-[0.13em] transition-colors',
                   onAnyAppRoute && !appsExpanded
-                    ? 'bg-gradient-to-r from-blue-500/[0.12] to-transparent text-blue-300 border-l-2 border-blue-500'
-                    : 'text-gray-400 hover:text-white hover:bg-blue-500/[0.04] border-l-2 border-transparent'
+                    ? 'bg-linear-to-r from-blue-500/12 to-transparent text-blue-300 border-l-2 border-blue-500'
+                    : 'text-gray-400 hover:text-white hover:bg-blue-500/4 border-l-2 border-transparent'
                 )}
               >
                 <LayoutGrid size={16} />
@@ -220,10 +220,10 @@ export default function Layout() {
                     <button
                       onClick={() => toggleAppNav(app.id)}
                       className={clsx(
-                        'flex items-center gap-3 w-full pl-6 pr-3 py-3 md:py-2 text-[12.5px] md:text-[11px] uppercase tracking-[0.1em] transition-colors',
+                        'flex items-center gap-3 w-full pl-6 pr-3 py-3 md:py-2 text-[12.5px] md:text-[11px] uppercase tracking-widest transition-colors',
                         onThisApp && !expanded
-                          ? 'bg-gradient-to-r from-blue-500/[0.12] to-transparent text-blue-300 border-l-2 border-blue-500'
-                          : 'text-gray-400 hover:text-white hover:bg-blue-500/[0.04] border-l-2 border-transparent'
+                          ? 'bg-linear-to-r from-blue-500/12 to-transparent text-blue-300 border-l-2 border-blue-500'
+                          : 'text-gray-400 hover:text-white hover:bg-blue-500/4 border-l-2 border-transparent'
                       )}
                     >
                       <AppWindow size={14} />
@@ -238,10 +238,10 @@ export default function Layout() {
                           to={`/app/${app.id}${item.path}`}
                           end={item.path === '/'}
                           className={({ isActive }) => clsx(
-                            'flex items-center gap-3 pl-11 pr-3 py-2.5 md:py-1.5 text-[12px] md:text-[10.5px] uppercase tracking-[0.1em] transition-colors',
+                            'flex items-center gap-3 pl-11 pr-3 py-2.5 md:py-1.5 text-[12px] md:text-[10.5px] uppercase tracking-widest transition-colors',
                             isActive
-                              ? 'bg-gradient-to-r from-blue-500/[0.12] to-transparent text-blue-300 border-l-2 border-blue-500'
-                              : 'text-gray-400 hover:text-white hover:bg-blue-500/[0.04] border-l-2 border-transparent'
+                              ? 'bg-linear-to-r from-blue-500/12 to-transparent text-blue-300 border-l-2 border-blue-500'
+                              : 'text-gray-400 hover:text-white hover:bg-blue-500/4 border-l-2 border-transparent'
                           )}
                         >
                           {item.icon && <span className="text-xs w-3.5 text-center leading-none">{item.icon}</span>}
@@ -265,10 +265,10 @@ export default function Layout() {
               <button
                 onClick={toggleRegAppsExpanded}
                 className={clsx(
-                  'flex items-center gap-3 w-full px-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-[0.1em] md:tracking-[0.13em] transition-colors',
+                  'flex items-center gap-3 w-full px-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-widest md:tracking-[0.13em] transition-colors',
                   onRegAppSettingsRoute && !regAppsExpanded
-                    ? 'bg-gradient-to-r from-blue-500/[0.12] to-transparent text-blue-300 border-l-2 border-blue-500'
-                    : 'text-gray-400 hover:text-white hover:bg-blue-500/[0.04] border-l-2 border-transparent'
+                    ? 'bg-linear-to-r from-blue-500/12 to-transparent text-blue-300 border-l-2 border-blue-500'
+                    : 'text-gray-400 hover:text-white hover:bg-blue-500/4 border-l-2 border-transparent'
                 )}
               >
                 <Settings size={16} />
@@ -280,10 +280,10 @@ export default function Layout() {
                   key={app.id}
                   to={`/app-settings/${app.id}`}
                   className={({ isActive }) => clsx(
-                    'flex items-center gap-3 pl-9 pr-3 py-3 md:py-2 text-[12.5px] md:text-[11px] tracking-[0.1em] transition-colors',
+                    'flex items-center gap-3 pl-9 pr-3 py-3 md:py-2 text-[12.5px] md:text-[11px] tracking-widest transition-colors',
                     isActive
-                      ? 'bg-gradient-to-r from-blue-500/[0.12] to-transparent text-blue-300 border-l-2 border-blue-500'
-                      : 'text-gray-400 hover:text-white hover:bg-blue-500/[0.04] border-l-2 border-transparent'
+                      ? 'bg-linear-to-r from-blue-500/12 to-transparent text-blue-300 border-l-2 border-blue-500'
+                      : 'text-gray-400 hover:text-white hover:bg-blue-500/4 border-l-2 border-transparent'
                   )}
                 >
                   <span className="truncate">{app.display_name}</span>
@@ -298,10 +298,10 @@ export default function Layout() {
           <NavLink
             to="/documentation"
             className={({ isActive }) => clsx(
-              'flex items-center gap-3 px-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-[0.1em] md:tracking-[0.13em] transition-colors',
+              'flex items-center gap-3 px-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-widest md:tracking-[0.13em] transition-colors',
               isActive
-                ? 'bg-gradient-to-r from-blue-500/[0.12] to-transparent text-blue-300 border-l-2 border-blue-500'
-                : 'text-gray-400 hover:text-white hover:bg-blue-500/[0.04] border-l-2 border-transparent'
+                ? 'bg-linear-to-r from-blue-500/12 to-transparent text-blue-300 border-l-2 border-blue-500'
+                : 'text-gray-400 hover:text-white hover:bg-blue-500/4 border-l-2 border-transparent'
             )}
           >
             <BookOpen size={16} />
@@ -329,7 +329,7 @@ export default function Layout() {
 
       {/* Main content */}
       <div className="flex-1 flex flex-col overflow-hidden">
-        <header className="md:hidden h-12 flex-shrink-0 border-b border-gray-800 flex items-center px-4 gap-3">
+        <header className="md:hidden h-12 shrink-0 border-b border-gray-800 flex items-center px-4 gap-3">
           <button
             onClick={() => setNavOpen(true)}
             aria-label="Open navigation"

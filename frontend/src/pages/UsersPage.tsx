@@ -84,13 +84,13 @@ export default function UsersPage() {
                 <label className="block text-xs text-gray-400 mb-1">{f.label}</label>
                 <input type={f.type} value={(form as any)[f.key]} placeholder={f.placeholder}
                   onChange={e => setForm(p => ({ ...p, [f.key]: e.target.value }))}
-                  className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500" />
+                  className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-blue-500" />
               </div>
             ))}
             <div>
               <label className="block text-xs text-gray-400 mb-1">Role</label>
               <select value={form.role} onChange={e => setForm(p => ({ ...p, role: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500">
+                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-blue-500">
                 <option value="viewer">Viewer</option>
                 <option value="analyst">Analyst</option>
                 <option value="admin">Admin</option>
@@ -152,7 +152,7 @@ export default function UsersPage() {
                     <select
                       value={u.role}
                       onChange={e => changeRole(u.id, e.target.value)}
-                      className="text-xs px-2 py-1 rounded-lg border border-gray-700 bg-gray-800 focus:outline-none"
+                      className="text-xs px-2 py-1 rounded-lg border border-gray-700 bg-gray-800 focus:outline-hidden"
                       style={{ color: ROLE_COLOR[u.role] }}
                     >
                       <option value="viewer">Viewer</option>

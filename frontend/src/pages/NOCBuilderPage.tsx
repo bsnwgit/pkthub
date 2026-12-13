@@ -93,13 +93,13 @@ export default function NOCBuilderPage() {
             <div>
               <label className="block text-xs text-gray-400 mb-1">Name</label>
               <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-purple-500"
+                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-purple-500"
                 placeholder="NOC Wall Display" />
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Display Mode</label>
               <select value={form.display_mode} onChange={e => setForm(f => ({ ...f, display_mode: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-purple-500">
+                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-purple-500">
                 <option value="static">Static (live refresh)</option>
                 <option value="rotating">Rotating Slides</option>
               </select>
@@ -109,13 +109,13 @@ export default function NOCBuilderPage() {
                 <label className="block text-xs text-gray-400 mb-1">Dwell Time (seconds)</label>
                 <input type="number" min={5} max={300} value={form.dwell_seconds}
                   onChange={e => setForm(f => ({ ...f, dwell_seconds: Number(e.target.value) }))}
-                  className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-purple-500" />
+                  className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-purple-500" />
               </div>
             )}
             <div className="md:col-span-2">
               <label className="block text-xs text-gray-400 mb-1">Description</label>
               <input value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-purple-500"
+                className="w-full px-3 py-2 rounded-lg text-sm bg-gray-800 border border-gray-700 text-white focus:outline-hidden focus:border-purple-500"
                 placeholder="Optional description" />
             </div>
           </div>

@@ -47,7 +47,7 @@ function HistoryModal({ onClose, apps }: HistoryModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-xs" onClick={onClose} />
       <div className="relative z-10 rounded-xl border border-gray-700 flex flex-col max-h-[85vh] w-full max-w-4xl mx-4 shadow-2xl"
            style={{ background: '#0d1219' }}>
         {/* Header */}
@@ -67,25 +67,25 @@ function HistoryModal({ onClose, apps }: HistoryModalProps) {
             <Filter size={12} /> Filters:
           </div>
           <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)}
-            className="text-xs px-2 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 focus:outline-none focus:border-blue-500">
+            className="text-xs px-2 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 focus:outline-hidden focus:border-blue-500">
             <option value="">All types</option>
             <option value="connection_lost">Connection Lost</option>
             <option value="unhealthy">Unhealthy</option>
             <option value="token_mismatch">Token Mismatch</option>
           </select>
           <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
-            className="text-xs px-2 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 focus:outline-none focus:border-blue-500">
+            className="text-xs px-2 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 focus:outline-hidden focus:border-blue-500">
             <option value="">All statuses</option>
             <option value="active">Active</option>
             <option value="resolved">Resolved</option>
           </select>
           <input type="datetime-local" value={start} onChange={e => setStart(e.target.value)}
             title="From"
-            className="text-xs px-2 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 focus:outline-none focus:border-blue-500" />
+            className="text-xs px-2 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 focus:outline-hidden focus:border-blue-500" />
           <span className="text-xs text-gray-600">→</span>
           <input type="datetime-local" value={end} onChange={e => setEnd(e.target.value)}
             title="To"
-            className="text-xs px-2 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 focus:outline-none focus:border-blue-500" />
+            className="text-xs px-2 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 focus:outline-hidden focus:border-blue-500" />
           {(typeFilter || statusFilter || start || end) && (
             <button onClick={() => { setTypeFilter(''); setStatusFilter(''); setStart(''); setEnd('') }}
               className="text-xs px-2 py-1 rounded text-gray-500 hover:text-gray-300 border border-gray-700 hover:border-gray-500">
